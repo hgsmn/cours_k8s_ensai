@@ -13,6 +13,39 @@ Quatre étapes, dans l'ordre : l'enseignant prépare le réseau Tailscale (A) et
 
 ---
 
+## k3s en bref { #k3s-en-bref }
+
+[**k3s**](https://docs.k3s.io/) est une distribution Kubernetes **légère et certifiée** (projet CNCF, créé par Rancher) : un seul binaire de moins de 100 Mo, qui démarre en quelques secondes et tourne sur une petite VM. C'est **du vrai Kubernetes** : même API, même `kubectl`, mêmes manifestes, mêmes charts Helm que sur le SSPCloud.
+
+Le binaire joue deux rôles :
+
+- `k3s server` : le plan de contrôle (API server, scheduler, controller-manager, stockage de l'état), sur la VM de l'enseignant ;
+- `k3s agent` : un nœud de travail (kubelet, runtime de conteneurs), sur vos VM.
+
+Là où un cluster « nu » demande d'installer chaque brique à la main, k3s arrive **avec ses composants déjà en place** :
+
+| Composant | Rôle | Où le voir |
+|-----------|------|------------|
+| **containerd** | Exécute les conteneurs | `/run/k3s/containerd/containerd.sock` (utile pour Chaos Mesh) |
+| **Flannel** | Réseau des pods (`10.42.x.0/24` par nœud) | Intégré au binaire |
+| **CoreDNS** | DNS interne (`<service>.<namespace>.svc.cluster.local`) | `kubectl -n kube-system get pods` |
+| **Traefik** | **Ingress controller** | `kubectl -n kube-system get pods,svc` |
+| **ServiceLB** | Donne une adresse aux Services `LoadBalancer` (ports ouverts sur les nœuds) | Pods `svclb-*` dans `kube-system` |
+| **local-path-provisioner** | StorageClass **par défaut** `local-path` : un dossier sur le disque d'un nœud | `kubectl get storageclass` |
+| **metrics-server** | `kubectl top nodes / pods`, HPA | `kubectl top nodes` |
+| **SQLite** | Stockage de l'état du cluster (à la place d'etcd) | Sur le master |
+
+!!! info "Un ingress controller est déjà installé : Traefik"
+
+    k3s déploie **Traefik** dans `kube-system` et le déclare comme `IngressClass` **par défaut** (`traefik`). Il écoute sur les ports **80 et 443 de chaque nœud**, grâce à ServiceLB.
+
+    ```bash
+    kubectl get ingressclass                  # traefik   (default)
+    kubectl -n kube-system get svc traefik    # type LoadBalancer, ports 80 et 443
+    ```
+
+---
+
 ## Partie A · Préparation Tailscale (enseignant) { #partie-a-preparation-tailscale }
 
 À faire une seule fois, avant la séance.
