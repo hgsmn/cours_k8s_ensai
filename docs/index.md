@@ -88,6 +88,14 @@ Chaque module associe un cours (diapositives consultables en ligne ou en PDF) et
 
     <span class="links">[:material-presentation: Diapos](slides/helm.html) · [:material-file-pdf-box: PDF](slides/helm.pdf)  [:material-flask-outline: TP 7](tps/7_helm.md) · [:material-database-outline: Mémo PostgreSQL](slides/postgresql.html) </span>
 
+-   <span class="module-num">05</span> · **Projet · Cluster distribué**
+
+    ---
+
+    Un vrai cluster k3s multi-nœuds relié par Tailscale, et une brique avancée par groupe : CNPG, observabilité, ArgoCD, Longhorn, Chaos Mesh.
+
+    <span class="links">[:material-server-network: Présentation](projet/index.md) · [:material-wrench-outline: Installation](projet/installation.md)</span>
+
 </div>
 
 ## Avant de commencer
