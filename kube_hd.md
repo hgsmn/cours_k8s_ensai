@@ -228,10 +228,53 @@ Le VPA ajuste automatiquement les **requests et limits** CPU/mémoire des conten
 
 **Fonctionnement** :
 1. **Recommender** : analyse l'historique de consommation et recommande des valeurs
-2. **Updater** : évince les pods dont les ressources sont mal dimensionnées
+2. **Updater** : applique les nouvelles valeurs aux pods existants, **à chaud** (in-place) ou en les évinçant
 3. **Admission Controller** : injecte les bonnes valeurs au démarrage du pod
 
 ---
+
+## Resize in-place des pods
+
+Depuis **Kubernetes 1.35**, le redimensionnement à chaud (`InPlacePodVerticalScaling`) est **stable (GA)** : on peut modifier les requests/limits d'un pod **sans le recréer**.
+
+```bash
+# Modifier les ressources d'un pod en cours d'exécution
+kubectl patch pod mon-pod --subresource resize --patch \
+  '{"spec":{"containers":[{"name":"app","resources":{"requests":{"cpu":"800m"},"limits":{"cpu":"800m"}}}]}}'
+```
+
+- Le kubelet applique les nouvelles valeurs aux cgroups du conteneur
+- Le pod garde son nom, son IP, son état en mémoire
+- Si le nœud n'a pas la capacité : condition `PodResizePending` (`Deferred` ou `Infeasible`)
+
+---
+
+<!-- _class: code-sm -->
+
+## Resize in-place : resizePolicy
+
+Chaque conteneur peut indiquer, par ressource, s'il doit redémarrer lors d'un resize.
+
+```yaml
+containers:
+- name: app
+  image: mon-app:v1
+  resizePolicy:
+  - resourceName: cpu
+    restartPolicy: NotRequired      # défaut : resize sans redémarrage
+  - resourceName: memory
+    restartPolicy: RestartContainer # ex. JVM : -Xmx lu au démarrage
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "256Mi"
+```
+
+> La **classe QoS** d'un pod ne peut pas changer via un resize.
+
+---
+
+<!-- _class: compact -->
 
 ## VPA : modes de fonctionnement
 
@@ -239,7 +282,9 @@ Le VPA ajuste automatiquement les **requests et limits** CPU/mémoire des conten
 |------|-------------|
 | **Off** | Calcule les recommandations mais ne les applique pas |
 | **Initial** | Applique les recommandations uniquement à la création du pod |
-| **Auto** | Applique les recommandations et redémarre les pods si nécessaire |
+| **Recreate** | Applique les recommandations en **évinçant** les pods |
+| **InPlaceOrRecreate** | Tente un **resize à chaud**, et évince le pod seulement si c'est impossible |
+| ~~Auto~~ | Déprécié, équivalent à `Recreate` |
 
 ---
 
@@ -258,7 +303,7 @@ spec:
     kind: Deployment
     name: mon-app
   updatePolicy:
-    updateMode: "Auto"
+    updateMode: "InPlaceOrRecreate"
   resourcePolicy:
     containerPolicies:
     - containerName: app
@@ -272,11 +317,23 @@ spec:
 
 ---
 
+## VPA : InPlaceOrRecreate
+
+Le VPA tente d'abord un resize in-place. Il **se rabat sur l'éviction** si :
+- le nœud n'a pas assez de ressources (`Infeasible`),
+- le resize reste en attente trop longtemps (`Deferred`),
+- la `resizePolicy` ou le changement demandé l'impose.
+
+![w:1000 center](assets/vpa-inplace.svg)
+
+---
+
 ## VPA : limites
 
-- **Redémarre les pods** pour appliquer les nouvelles ressources (pas de resize in-place pour le moment)
+- Le resize in-place n'est **pas toujours possible** : le VPA peut encore évincer des pods (prévoir un **PDB**)
 - Ne doit **pas être utilisé avec le HPA sur la même métrique**
 - Le VPA n'est **pas installé par défaut** dans Kubernetes
+- `InPlaceOrRecreate` nécessite un cluster ≥ 1.33 (beta) et une version récente du VPA (≥ 1.4)
 - Fonctionne mieux pour les applications dont la charge est **stable mais mal dimensionnée**
 
 ---
@@ -318,24 +375,7 @@ Le HPA est limité aux métriques CPU/mémoire (ou custom metrics avec un adapta
 
 ## KEDA : architecture
 
-```
-                    ┌─────────────┐
-                    │   Source    │
-                    │ (Kafka,     │
-                    │  RabbitMQ,  │
-                    │  Prometheus)│
-                    └──────┬──────┘
-                           │ métriques
-                    ┌──────▼──────┐
-                    │    KEDA     │
-                    │  Operator   │
-                    └──────┬──────┘
-                           │ scale
-                    ┌──────▼──────┐
-                    │ Deployment  │
-                    │ (0..N pods) │
-                    └─────────────┘
-```
+![w:1000 center](assets/keda-archi.svg)
 
 > KEDA peut même scaler **de 0 à N** (scale-to-zero), contrairement au HPA natif.
 
@@ -486,6 +526,16 @@ kubectl label nodes worker-1 gpu=true disktype=ssd
 
 ---
 
+## Node Affinity : cas concret
+
+Une application traite des **données personnelles** : elle doit rester en **Europe** (RGPD), et si possible sur des nœuds avec **beaucoup de RAM**.
+
+![w:900 center](assets/affinity-node.svg)
+
+`nodeSelector` ne sait pas exprimer « zone A **ou** B, et **de préférence** high-mem » : il faut la **Node Affinity**.
+
+---
+
 <!-- _class: cards -->
 
 ## Node Affinity : plus expressif
@@ -535,7 +585,7 @@ Préférence : de préférence sur un nœud `high-memory`.
 
 ```yaml
           preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 80
+          - weight: 80   # 1 à 100 : bonus ajouté au score des nœuds qui respectent la règle
             preference:
               matchExpressions:
               - key: node-type
@@ -546,6 +596,8 @@ Préférence : de préférence sur un nœud `high-memory`.
       - name: app
         image: mon-app:v1
 ```
+
+> Avec plusieurs préférences, le scheduler additionne les `weight` des règles respectées : le nœud au score le plus élevé l'emporte.
 
 ---
 
@@ -559,6 +611,16 @@ Préférence : de préférence sur un nœud `high-memory`.
 | `DoesNotExist` | Le label n'existe pas |
 | `Gt` | Supérieur à (numérique) |
 | `Lt` | Inférieur à (numérique) |
+
+---
+
+## Pod Affinity : cas concret
+
+Un front web interroge un cache **Redis** à chaque requête. Si les deux pods sont sur des nœuds différents, chaque appel traverse le réseau.
+
+![w:1000 center](assets/affinity-pod.svg)
+
+On ne connaît pas à l'avance le nœud de Redis : on exprime la règle **par rapport aux autres pods**, pas aux nœuds.
 
 ---
 
@@ -583,6 +645,16 @@ spec:
 ```
 
 > Ici : le pod sera placé sur le **même nœud** qu'un pod ayant le label `app=cache-redis`.
+
+---
+
+## Pod Anti-affinity : cas concret
+
+On déploie une API avec `replicas: 3` pour la haute disponibilité. Le scheduler choisit le nœud le moins chargé à chaque fois… et peut très bien placer **les 3 pods au même endroit**.
+
+![w:1000 center](assets/anti-affinity.svg)
+
+> 3 replicas sur un seul nœud, c'est **un seul point de défaillance**.
 
 ---
 
@@ -644,6 +716,16 @@ Le `topologyKey` définit le périmètre de l'affinité / anti-affinité :
 
 ---
 
+## Taints & Tolerations : cas concret
+
+Le cluster a **un nœud GPU**, très cher. Sans protection, le scheduler y place n'importe quel pod.
+
+![w:900 center](assets/taints-gpu.svg)
+
+L'affinity fonctionne dans le sens « le pod **choisit** le nœud ». Ici on veut l'inverse : que le **nœud refuse** les pods, sauf ceux explicitement autorisés.
+
+---
+
 <!-- _class: code-sm -->
 
 ## Taints & Tolerations
@@ -678,6 +760,30 @@ spec:
 | **PreferNoSchedule** | Évite le placement si possible |
 | **NoExecute** | Expulse les pods existants sans toleration |
 
+> Exemple courant : les nœuds control-plane portent la taint `node-role.kubernetes.io/control-plane:NoSchedule`, c'est pour ça que vos pods n'y sont jamais placés.
+
+> Une toleration **autorise** un pod sur le nœud, elle ne l'y **attire** pas. Pour garantir que `ml-training` aille sur le nœud GPU, on combine toleration + node affinity.
+
+---
+
+## Topology Spread : le problème
+
+On a **3 zones** et une application à **6 replicas**. Que donne l'anti-affinity ?
+
+![w:1000 center](assets/spread-probleme.svg)
+
+L'anti-affinity répond à « **ensemble ou pas** ». Ici on veut autre chose : « **autant que possible dans chaque zone** ».
+
+---
+
+## Topology Spread : l'objectif
+
+![w:1000 center](assets/spread-objectif.svg)
+
+- **Résilience** : la perte d'une zone ou d'un nœud n'emporte qu'une fraction de la capacité
+- **Compatible avec le scaling** : fonctionne quel que soit le nombre de replicas (HPA)
+- **Charge répartie** : pas de nœud surchargé pendant que les autres sont vides
+
 ---
 
 ## Topology Spread Constraints
@@ -704,13 +810,7 @@ spec:
 
 Avec `maxSkew: 1` sur 3 zones et 6 replicas :
 
-```
-Zone A    Zone B    Zone C
-🟦 🟦     🟦 🟦     🟦 🟦     (équilibré)
-
-Zone A    Zone B    Zone C
-🟦 🟦 🟦  🟦 🟦     🟦        (skew = 2, NON autorisé)
-```
+![w:1000 center](assets/spread-maxskew.svg)
 
 ---
 
@@ -748,6 +848,32 @@ Objectif : garantir la stabilité des applications face aux perturbations.
 ---
 
 <!-- header: 'QoS' -->
+
+## Un nœud sous pression
+
+Le scheduler place les pods selon leurs **requests**, mais chaque pod peut consommer **jusqu'à ses limits**. Si plusieurs pods dépassent leurs requests en même temps, le nœud manque de mémoire.
+
+![w:1000 center](assets/pression-overcommit.svg)
+
+---
+
+## Les sources de pression
+
+![w:1000 center](assets/pression-ressources.svg)
+
+Le **CPU** est *compressible* : on le partage en ralentissant les conteneurs. La **mémoire**, le **disque** et les **PID** ne le sont pas : il faut libérer de la place.
+
+---
+
+## La réaction du kubelet
+
+![w:1000 center](assets/pression-kubelet.svg)
+
+- Le nœud passe en `MemoryPressure`, `DiskPressure` ou `PIDPressure` : plus aucun nouveau pod n'y est placé
+- Le kubelet **évince des pods** jusqu'à repasser sous le seuil
+- **Question** : quels pods sacrifier en premier ? C'est le rôle de la **classe QoS**
+
+---
 
 ## QoS : Quality of Service
 
@@ -828,11 +954,11 @@ containers:
 
 Quand un nœud est sous pression mémoire :
 
-```
+
 1. Éviction des pods BestEffort      (premiers)
 2. Éviction des pods Burstable       (ensuite)
 3. Éviction des pods Guaranteed      (en dernier recours)
-```
+
 
 Au sein d'une même classe, les pods consommant le plus au-delà de leurs requests sont évincés en premier.
 
@@ -876,12 +1002,7 @@ kubectl get pod mon-pod -o jsonpath='{.status.qosClass}'
 
 Un PodDisruptionBudget définit le **nombre minimum de pods** qui doivent rester disponibles (ou le nombre maximum indisponibles) pendant une perturbation volontaire.
 
-```
-Sans PDB :    🟦 🟦 🟦 → drain → ❌ ❌ ❌  (tous down)
-
-Avec PDB :    🟦 🟦 🟦 → drain → 🟦 🟦 ❌  (min 2 up)
-              (minAvailable: 2)
-```
+![w:1000 center](assets/pdb-drain.svg)
 
 ---
 

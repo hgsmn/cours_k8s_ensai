@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 190" font-family="'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Réaction du kubelet quand un nœud passe sous pression</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .t { font-size: 18px; font-weight: 700; }
+      .s { font-size: 15px; }
+      .m { font-size: 14px; font-family: 'JetBrains Mono', Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="20" y="30" width="230" height="120" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text x="135" y="70" text-anchor="middle" class="t" fill="#633806">Seuil franchi</text>
+  <text x="135" y="98" text-anchor="middle" class="m" fill="#854f0b">memory.available</text>
+  <text x="135" y="124" text-anchor="middle" class="s" fill="#854f0b">&lt; 100Mi</text>
+  <g><circle cx="40" cy="30" r="13" fill="#326ce5"/><text x="40" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text></g>
+  <line x1="254" y1="90" x2="291" y2="90" stroke="#5f5e5a" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="295" y="30" width="230" height="120" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text x="410" y="70" text-anchor="middle" class="t" fill="#633806">Condition du nœud</text>
+  <text x="410" y="98" text-anchor="middle" class="m" fill="#854f0b">MemoryPressure</text>
+  <text x="410" y="124" text-anchor="middle" class="s" fill="#854f0b">+ taint NoSchedule</text>
+  <g><circle cx="315" cy="30" r="13" fill="#326ce5"/><text x="315" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text></g>
+  <line x1="529" y1="90" x2="566" y2="90" stroke="#5f5e5a" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="570" y="30" width="230" height="120" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1.5"/>
+  <text x="685" y="70" text-anchor="middle" class="t" fill="#712b13">Éviction</text>
+  <text x="685" y="98" text-anchor="middle" class="m" fill="#993c1d">par le kubelet</text>
+  <text x="685" y="124" text-anchor="middle" class="s" fill="#993c1d">ordre selon la QoS</text>
+  <g><circle cx="590" cy="30" r="13" fill="#326ce5"/><text x="590" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text></g>
+  <line x1="804" y1="90" x2="841" y2="90" stroke="#5f5e5a" stroke-width="1.8" marker-end="url(#a)"/>
+  <rect x="845" y="30" width="230" height="120" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1.5"/>
+  <text x="960" y="70" text-anchor="middle" class="t" fill="#712b13">OOM killer</text>
+  <text x="960" y="98" text-anchor="middle" class="m" fill="#993c1d">du noyau</text>
+  <text x="960" y="124" text-anchor="middle" class="s" fill="#993c1d">si c'est trop rapide</text>
+  <g><circle cx="865" cy="30" r="13" fill="#326ce5"/><text x="865" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text></g>
+</svg>
