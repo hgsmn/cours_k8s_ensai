@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 300" class="sch" role="img" aria-label="Plateforme assemblée : ArgoCD lit le dépôt Git et déploie l&#x27;application, qui écrit dans PostgreSQL via le service rw de CNPG ; les volumes sont portés par Longhorn ; Grafana supervise l&#x27;ensemble pendant que Chaos Mesh injecte des pannes." style="--sw:1190px">
+<title>Plateforme assemblée : ArgoCD lit le dépôt Git et déploie l&#x27;application, qui écrit dans PostgreSQL via le service rw de CNPG ; les volumes sont portés par Longhorn ; Grafana supervise l&#x27;ensemble pendant que Chaos Mesh injecte des pannes.</title>
+<defs><style>
+svg.sch {
+  --s-ink: var(--md-typeset-color, #1f2933); --s-bg: var(--md-default-bg-color, #ffffff);
+  --s-soft: var(--cours-soft, #f5f7fa); --s-line: var(--cours-line, #e4e7eb);
+  --s-muted: var(--cours-muted, #616e7c); --s-acc: var(--cours-accent, #326ce5);
+  --s-acc-soft: var(--cours-accent-soft, #eaf0fc);
+  --s-ok: var(--g-ok, #1d7f55); --s-ko: var(--g-ko, #c0392b);
+  font-family: var(--md-text-font-family, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif);
+}
+svg.sch .bg { fill: var(--s-soft); }
+svg.sch text { fill: var(--s-ink); font-size: 13px; }
+svg.sch .t { font-size: 15px; font-weight: 700; }
+svg.sch .tb { font-weight: 600; }
+svg.sch .m, svg.sch .ms, svg.sch .k { font-family: var(--md-code-font-family, 'JetBrains Mono', Consolas, monospace); }
+svg.sch .m { font-size: 11px; }
+svg.sch .ms { font-size: 10px; }
+svg.sch .k { font-size: 10px; letter-spacing: 0.08em; fill: var(--s-muted); }
+svg.sch .lb { font-size: 12.5px; font-weight: 600; }
+svg.sch .mu { fill: var(--s-muted); }
+svg.sch .cc, svg.sch .k.cc { fill: var(--c); }
+svg.sch .inv { fill: var(--s-bg); }
+svg.sch .lab { paint-order: stroke; stroke: var(--s-soft); stroke-width: 5px; stroke-linejoin: round; }
+svg.sch .neu   { --c: var(--s-muted); --cs: var(--s-bg); }
+svg.sch .acc   { --c: var(--s-acc); --cs: var(--s-acc-soft); }
+svg.sch .cnpg  { --c: var(--g-cnpg, #2b6a9a);  --cs: var(--g-cnpg-soft, #e7f0f8); }
+svg.sch .obs   { --c: var(--g-obs, #c2551d);   --cs: var(--g-obs-soft, #fcefe6); }
+svg.sch .argo  { --c: var(--g-argo, #6d45b3);  --cs: var(--g-argo-soft, #f1ecfa); }
+svg.sch .long  { --c: var(--g-long, #4a7a22);  --cs: var(--g-long-soft, #edf5e5); }
+svg.sch .chaos { --c: var(--g-chaos, #b33040); --cs: var(--g-chaos-soft, #fbeaec); }
+svg.sch .ok    { --c: var(--s-ok); --cs: var(--g-ok-soft, #e5f4ec); }
+svg.sch .ko    { --c: var(--s-ko); --cs: var(--g-ko-soft, #fbe9e7); }
+svg.sch .box   { fill: var(--s-bg); stroke: var(--c, var(--s-line)); stroke-width: 1.2; }
+svg.sch .box.strong { stroke-width: 1.6; }
+svg.sch .neu > .box, svg.sch .box.node { stroke: var(--s-line); stroke-width: 1.4; }
+svg.sch .gz    { fill: var(--cs); stroke: var(--c); stroke-width: 1.4; }
+svg.sch .solid { fill: var(--c); stroke: var(--c); stroke-width: 1.4; }
+svg.sch .zone  { fill: none; stroke: var(--c); stroke-width: 1.4; stroke-dasharray: 7 5; }
+svg.sch .dash  { stroke-dasharray: 5 4; }
+svg.sch .ln    { fill: none; stroke: var(--c, var(--s-muted)); stroke-width: 1.6; }
+svg.sch .srv   { stroke-width: 1.4; }
+svg.sch .ah    { fill: var(--c, var(--s-muted)); stroke: none; }
+svg.sch .num   { fill: var(--s-acc); }
+svg.sch .numt  { fill: #ffffff; font-weight: 700; font-size: 12px; }
+svg.sch .x     { fill: none; stroke: var(--s-ko); stroke-width: 3; stroke-linecap: round; }
+svg.sch .v     { fill: none; stroke: var(--s-ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg.sch .down  { opacity: 0.4; }
+svg.sch .lg { fill: var(--c); }
+svg.sch .lg-bg { fill: var(--s-bg); }
+svg.sch .lg-soft { fill: var(--cs); }
+</style><marker id="pl-neu" class="neu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-acc" class="acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-cnpg" class="cnpg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-obs" class="obs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-argo" class="argo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-long" class="long" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-chaos" class="chaos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-ko" class="ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="pl-ok" class="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker></defs>
+<rect class="bg" width="1190" height="300"/>
+<g class="neu">
+<rect x="20" y="112" width="150" height="76" rx="10" class="gz"/>
+<text x="36" y="134" class="k">DÉPÔT GIT</text>
+<text x="36" y="155" class="t">Dépôt public</text>
+<text x="36" y="174" class="m mu">manifests</text>
+</g>
+<g class="argo">
+<rect x="270" y="112" width="150" height="76" rx="10" class="gz"/>
+<text x="286" y="134" class="k">ARGOCD</text>
+<text x="286" y="155" class="t">ArgoCD</text>
+<text x="286" y="174" class="m mu">Application</text>
+</g>
+<g class="acc">
+<rect x="520" y="112" width="150" height="76" rx="10" class="gz"/>
+<text x="536" y="134" class="k">GROUPE-ARGOCD</text>
+<text x="536" y="155" class="t">Application</text>
+<text x="536" y="174" class="m mu">backend Python</text>
+</g>
+<g class="cnpg">
+<rect x="770" y="112" width="150" height="76" rx="10" class="gz"/>
+<text x="786" y="134" class="k">CNPG</text>
+<text x="786" y="155" class="t">PostgreSQL ×3</text>
+<text x="786" y="174" class="m mu">Cluster</text>
+</g>
+<g class="long">
+<rect x="1020" y="112" width="150" height="76" rx="10" class="gz"/>
+<text x="1036" y="134" class="k">LONGHORN</text>
+<text x="1036" y="155" class="t">Volumes ×2</text>
+<text x="1036" y="174" class="m mu">StorageClass</text>
+</g>
+<path d="M172 150.0L268 150.0" class="ln argo" marker-end="url(#pl-argo)"/>
+<text x="220.0" y="140.0" text-anchor="middle" class="lb lab cc argo">pull ~3 min</text>
+<path d="M422 150.0L518 150.0" class="ln argo" marker-end="url(#pl-argo)"/>
+<text x="470.0" y="140.0" text-anchor="middle" class="lb lab cc argo">sync · self-heal</text>
+<path d="M672 150.0L768 150.0" class="ln cnpg" marker-end="url(#pl-cnpg)"/>
+<text x="720.0" y="140.0" text-anchor="middle" class="lb lab cc cnpg">SQL via -rw</text>
+<path d="M922 150.0L1018 150.0" class="ln long" marker-end="url(#pl-long)"/>
+<text x="970.0" y="140.0" text-anchor="middle" class="lb lab cc long">PVC répliqués</text>
+<g class="obs">
+<rect x="420" y="14" width="400" height="48" rx="10" class="gz"/>
+<text x="620.0" y="36" text-anchor="middle" class="t">Grafana · Prometheus · Loki</text>
+</g>
+<path d="M620 62V86" class="ln obs dash"/>
+<path d="M595.0 86H1095.0" class="ln obs dash"/>
+<path d="M595.0 86V110" class="ln obs dash" marker-start="url(#pl-obs)"/>
+<path d="M845.0 86V110" class="ln obs dash" marker-start="url(#pl-obs)"/>
+<path d="M1095.0 86V110" class="ln obs dash" marker-start="url(#pl-obs)"/>
+<text x="832" y="44" class="lb lab cc obs">supervise : métriques et logs</text>
+<g class="chaos">
+<rect x="420" y="238" width="400" height="48" rx="10" class="gz"/>
+<text x="620.0" y="260" text-anchor="middle" class="t">Chaos Mesh · game day</text>
+</g>
+<path d="M595.0 238L595.0 190" class="ln chaos dash" marker-end="url(#pl-chaos)"/>
+<path d="M845.0 238L845.0 190" class="ln chaos dash" marker-end="url(#pl-chaos)"/>
+<text x="832" y="268" class="lb lab cc chaos">injecte des pannes : pod-kill, latence</text>
+</svg>

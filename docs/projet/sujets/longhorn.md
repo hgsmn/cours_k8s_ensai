@@ -29,6 +29,13 @@ Groupe
 
 Le StorageClass `local-path` de k3s crée chaque volume dans un dossier **sur le disque d'un seul nœud**. Si ce nœud tombe, le pod ne peut pas redémarrer ailleurs : ses données sont restées sur la machine éteinte. **Longhorn** découpe le problème autrement : chaque volume est **répliqué sur plusieurs nœuds**, et le pod peut repartir sur n'importe quelle machine avec ses données.
 
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-longhorn.svg"
+</div>
+<figcaption>Ce qui change entre les deux StorageClass : où vivent les données. Avec <code>local-path</code> elles restent prisonnières du nœud arrêté ; avec Longhorn une réplique attend déjà sur un autre nœud.</figcaption>
+</figure>
+
 ## Étapes guidées
 
 !!! tip "Avant de commencer : le namespace du groupe"

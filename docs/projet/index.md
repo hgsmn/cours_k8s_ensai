@@ -31,13 +31,20 @@ Prérequis
 
 ## Principe
 
-Chaque machine (enseignant et étudiants) rejoint un réseau privé **Tailscale** (VPN maillé basé sur WireGuard). 
+Chaque machine (enseignant et étudiants) rejoint un réseau privé **Tailscale** (VPN maillé basé sur WireGuard) : voir l'**[annexe Tailscale](annexe_tailscale.md)** pour comprendre comment des machines derrière des box différentes se joignent sans ouvrir de port.
 
 | Rôle | Machine | Composant |
 |------|---------|-----------|
 | Plan de contrôle (master) | VM Linux de l'enseignant | `k3s server` |
 | Nœuds de travail | VM/machine Linux des étudiants (au moins un nœud par groupe) | `k3s agent` |
 | Poste de pilotage | Machine hôte (enseignant et groupes) | `kubectl` + `helm` + kubeconfig admin |
+
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-cible.svg"
+</div>
+<figcaption>La cible : un plan de contrôle chez l'enseignant, deux nœuds par groupe, et tout le trafic dans le tailnet. Chaque groupe place ses briques sur ses propres nœuds (<code>nodeSelector groupe=…</code>).</figcaption>
+</figure>
 
 !!! warning "Contraintes matérielles"
 
@@ -127,3 +134,10 @@ Chaque brique doit d'abord fonctionner **seule**. Si le temps le permet, on les 
 !!! example "La plateforme complète"
 
     **ArgoCD** déploie une application → qui utilise une base **CNPG** → dont les volumes peuvent être portés par **Longhorn** → le tout supervisé dans **Grafana** → pendant que **Chaos Mesh** essaie de tout casser.
+
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-plateforme.svg"
+</div>
+<figcaption>Les cinq briques branchées ensemble : chaque flèche est une intégration à réaliser entre deux groupes pendant la restitution.</figcaption>
+</figure>

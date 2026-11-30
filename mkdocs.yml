@@ -76,6 +76,7 @@ nav:
           - "ArgoCD": projet/sujets/argocd.md
           - "Longhorn": projet/sujets/longhorn.md
           - "Chaos Mesh": projet/sujets/chaos_mesh.md
+      - "Annexe · Tailscale": projet/annexe_tailscale.md
   - Évaluation: evaluation.md
   - Ressources: ressources.md
 
@@ -89,6 +90,10 @@ markdown_extensions:
       title: Sur cette page
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.snippets:
+      # schémas SVG du dossier assets/ insérés en ligne : --8<-- "assets/xxx.svg"
+      base_path: [.]
+      check_paths: true
   - pymdownx.inlinehilite
   - pymdownx.highlight:
       anchor_linenums: true

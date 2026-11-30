@@ -33,6 +33,13 @@ Dans un cluster de dizaines de machines, on ne peut pas faire `kubectl logs` pod
 - les **logs** (lignes de texte) dans **Loki**, collectés sur chaque nœud par **Grafana Alloy** ;
 - et on visualise le tout dans **Grafana**.
 
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-observabilite.svg"
+</div>
+<figcaption>Deux chemins opposés : Prometheus <strong>tire</strong> les métriques de node-exporter, Alloy <strong>pousse</strong> les logs vers Loki. Grafana interroge les deux.</figcaption>
+</figure>
+
 ## Étapes guidées
 
 !!! tip "Avant de commencer : le namespace du groupe"

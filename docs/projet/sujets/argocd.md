@@ -29,6 +29,13 @@ Groupe
 
 Jusqu'ici, vous déployez avec `kubectl apply` ou `helm install` depuis votre poste. Qui a déployé quoi ? Quelle version tourne vraiment ? Avec le **GitOps**, le dépôt Git devient la **seule source de vérité** : un contrôleur dans le cluster (ArgoCD) compare en permanence ce qui est dans Git avec ce qui tourne, et corrige les écarts. Pour déployer, on fait un commit.
 
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-argocd.svg"
+</div>
+<figcaption>Le cluster suit Git, pas l'inverse : ArgoCD compare en boucle l'état désiré et l'état réel, et annule toute dérive manuelle (<code>selfHeal</code>).</figcaption>
+</figure>
+
 ## Étapes guidées
 
 !!! tip "Avant de commencer : le namespace du groupe"

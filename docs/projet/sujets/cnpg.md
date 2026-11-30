@@ -29,6 +29,13 @@ Groupe
 
 Faire tourner une base de données dans Kubernetes avec un simple StatefulSet ([TP 4](../../tps/4_gestion_de_la_persistance.md)) laisse tout le travail difficile à votre charge : réplication, bascule en cas de panne, sauvegardes. Un **opérateur** encode ce savoir-faire d'administrateur de bases de données dans un contrôleur Kubernetes. Vous décrivez *ce que vous voulez* (« un cluster PostgreSQL de 3 instances ») et l'opérateur s'occupe du *comment*.
 
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-cnpg.svg"
+</div>
+<figcaption>L'opérateur transforme une ressource <code>Cluster</code> en trois instances réparties sur trois nœuds. Le Service <code>-rw</code> suit toujours la primaire : après la panne, le client écrit à la même adresse.</figcaption>
+</figure>
+
 ## Étapes guidées
 
 !!! tip "Avant de commencer : le namespace du groupe"

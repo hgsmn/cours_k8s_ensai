@@ -29,6 +29,13 @@ Groupe
 
 Une application « haute disponibilité » ne l'est vraiment que si on l'a vue survivre à des pannes. L'**ingénierie du chaos** consiste à injecter des pannes **volontairement, de façon contrôlée**, pour vérifier que le système réagit comme prévu, avant que la panne ne se produise pour de vrai. **Chaos Mesh** décrit ces pannes comme des ressources Kubernetes : tuer des pods, ajouter de la latence réseau, saturer un CPU.
 
+<figure class="schema">
+<div class="canvas">
+--8<-- "assets/projet-chaos-mesh.svg"
+</div>
+<figcaption>Le contrôleur décide <em>quoi</em> casser, le <code>chaos-daemon</code> privilégié du nœud concerné le fait, en passant par le socket containerd de k3s.</figcaption>
+</figure>
+
 ## Étapes guidées
 
 !!! tip "Avant de commencer : le namespace du groupe"

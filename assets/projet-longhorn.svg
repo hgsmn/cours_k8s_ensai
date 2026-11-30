@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" class="sch" role="img" aria-label="local-path contre Longhorn : avec local-path, le volume n&#x27;existe que sur le disque du nœud A ; si A s&#x27;arrête, le pod recréé sur B reste Pending. Avec Longhorn, chaque écriture va sur deux répliques (A et B) ; si A s&#x27;arrête, le pod repart sur B avec ses données." style="--sw:1000px">
+<title>local-path contre Longhorn : avec local-path, le volume n&#x27;existe que sur le disque du nœud A ; si A s&#x27;arrête, le pod recréé sur B reste Pending. Avec Longhorn, chaque écriture va sur deux répliques (A et B) ; si A s&#x27;arrête, le pod repart sur B avec ses données.</title>
+<defs><style>
+svg.sch {
+  --s-ink: var(--md-typeset-color, #1f2933); --s-bg: var(--md-default-bg-color, #ffffff);
+  --s-soft: var(--cours-soft, #f5f7fa); --s-line: var(--cours-line, #e4e7eb);
+  --s-muted: var(--cours-muted, #616e7c); --s-acc: var(--cours-accent, #326ce5);
+  --s-acc-soft: var(--cours-accent-soft, #eaf0fc);
+  --s-ok: var(--g-ok, #1d7f55); --s-ko: var(--g-ko, #c0392b);
+  font-family: var(--md-text-font-family, 'Source Sans 3', 'Segoe UI', Helvetica, Arial, sans-serif);
+}
+svg.sch .bg { fill: var(--s-soft); }
+svg.sch text { fill: var(--s-ink); font-size: 13px; }
+svg.sch .t { font-size: 15px; font-weight: 700; }
+svg.sch .tb { font-weight: 600; }
+svg.sch .m, svg.sch .ms, svg.sch .k { font-family: var(--md-code-font-family, 'JetBrains Mono', Consolas, monospace); }
+svg.sch .m { font-size: 11px; }
+svg.sch .ms { font-size: 10px; }
+svg.sch .k { font-size: 10px; letter-spacing: 0.08em; fill: var(--s-muted); }
+svg.sch .lb { font-size: 12.5px; font-weight: 600; }
+svg.sch .mu { fill: var(--s-muted); }
+svg.sch .cc, svg.sch .k.cc { fill: var(--c); }
+svg.sch .inv { fill: var(--s-bg); }
+svg.sch .lab { paint-order: stroke; stroke: var(--s-soft); stroke-width: 5px; stroke-linejoin: round; }
+svg.sch .neu   { --c: var(--s-muted); --cs: var(--s-bg); }
+svg.sch .acc   { --c: var(--s-acc); --cs: var(--s-acc-soft); }
+svg.sch .cnpg  { --c: var(--g-cnpg, #2b6a9a);  --cs: var(--g-cnpg-soft, #e7f0f8); }
+svg.sch .obs   { --c: var(--g-obs, #c2551d);   --cs: var(--g-obs-soft, #fcefe6); }
+svg.sch .argo  { --c: var(--g-argo, #6d45b3);  --cs: var(--g-argo-soft, #f1ecfa); }
+svg.sch .long  { --c: var(--g-long, #4a7a22);  --cs: var(--g-long-soft, #edf5e5); }
+svg.sch .chaos { --c: var(--g-chaos, #b33040); --cs: var(--g-chaos-soft, #fbeaec); }
+svg.sch .ok    { --c: var(--s-ok); --cs: var(--g-ok-soft, #e5f4ec); }
+svg.sch .ko    { --c: var(--s-ko); --cs: var(--g-ko-soft, #fbe9e7); }
+svg.sch .box   { fill: var(--s-bg); stroke: var(--c, var(--s-line)); stroke-width: 1.2; }
+svg.sch .box.strong { stroke-width: 1.6; }
+svg.sch .neu > .box, svg.sch .box.node { stroke: var(--s-line); stroke-width: 1.4; }
+svg.sch .gz    { fill: var(--cs); stroke: var(--c); stroke-width: 1.4; }
+svg.sch .solid { fill: var(--c); stroke: var(--c); stroke-width: 1.4; }
+svg.sch .zone  { fill: none; stroke: var(--c); stroke-width: 1.4; stroke-dasharray: 7 5; }
+svg.sch .dash  { stroke-dasharray: 5 4; }
+svg.sch .ln    { fill: none; stroke: var(--c, var(--s-muted)); stroke-width: 1.6; }
+svg.sch .srv   { stroke-width: 1.4; }
+svg.sch .ah    { fill: var(--c, var(--s-muted)); stroke: none; }
+svg.sch .num   { fill: var(--s-acc); }
+svg.sch .numt  { fill: #ffffff; font-weight: 700; font-size: 12px; }
+svg.sch .x     { fill: none; stroke: var(--s-ko); stroke-width: 3; stroke-linecap: round; }
+svg.sch .v     { fill: none; stroke: var(--s-ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg.sch .down  { opacity: 0.4; }
+svg.sch .lg { fill: var(--c); }
+svg.sch .lg-bg { fill: var(--s-bg); }
+svg.sch .lg-soft { fill: var(--cs); }
+</style><marker id="lo-neu" class="neu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-acc" class="acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-cnpg" class="cnpg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-obs" class="obs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-argo" class="argo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-long" class="long" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-chaos" class="chaos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-ko" class="ko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker><marker id="lo-ok" class="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5z" class="ah"/></marker></defs>
+<rect class="bg" width="1000" height="430"/>
+<text x="365" y="30" text-anchor="middle" class="k">AVANT</text>
+<text x="785" y="30" text-anchor="middle" class="k cc ko">LE NŒUD A S&#x27;ARRÊTE</text>
+<g class="neu">
+<rect x="20" y="50" width="130" height="160" rx="10" class="gz"/>
+<text x="34" y="74" class="k cc">STORAGECLASS</text>
+<text x="34" y="98" class="t">local-path</text>
+<text x="34" y="122" class="m mu">1 dossier</text>
+<text x="34" y="138" class="m mu">sur 1 disque</text>
+</g>
+<g class="neu">
+<rect x="170" y="50" width="185" height="160" rx="10" class="box node"/>
+<text x="182" y="70" class="m mu">nœud A</text>
+</g>
+<g class="neu">
+<rect x="375" y="50" width="185" height="160" rx="10" class="box node"/>
+<text x="387" y="70" class="m mu">nœud B</text>
+</g>
+<g class="neu down">
+<rect x="590" y="50" width="185" height="160" rx="10" class="box node"/>
+<text x="602" y="70" class="m mu">nœud A</text>
+</g>
+<path d="M749 57L767 75M767 57L749 75" class="x"/>
+<g class="neu">
+<rect x="795" y="50" width="185" height="160" rx="10" class="box node"/>
+<text x="807" y="70" class="m mu">nœud B</text>
+</g>
+<g class="long">
+<rect x="20" y="250" width="130" height="160" rx="10" class="gz"/>
+<text x="34" y="274" class="k cc">STORAGECLASS</text>
+<text x="34" y="298" class="t">longhorn</text>
+<text x="34" y="322" class="m mu">2 répliques</text>
+<text x="34" y="338" class="m mu">sur 2 nœuds</text>
+</g>
+<g class="neu">
+<rect x="170" y="250" width="185" height="160" rx="10" class="box node"/>
+<text x="182" y="270" class="m mu">nœud A</text>
+</g>
+<g class="neu">
+<rect x="375" y="250" width="185" height="160" rx="10" class="box node"/>
+<text x="387" y="270" class="m mu">nœud B</text>
+</g>
+<g class="neu down">
+<rect x="590" y="250" width="185" height="160" rx="10" class="box node"/>
+<text x="602" y="270" class="m mu">nœud A</text>
+</g>
+<path d="M749 257L767 275M767 257L749 275" class="x"/>
+<g class="neu">
+<rect x="795" y="250" width="185" height="160" rx="10" class="box node"/>
+<text x="807" y="270" class="m mu">nœud B</text>
+</g>
+<g class="acc">
+<rect x="182" y="84" width="161" height="40" rx="6" class="gz"/>
+<text x="196" y="109" class="tb">pod app</text>
+<text x="329" y="109" text-anchor="end" class="m cc">Running</text>
+</g>
+<g class="neu">
+<rect x="182" y="154" width="161" height="44" rx="6" class="gz"/>
+<text x="196" y="173" class="tb">PV local-path</text>
+<text x="196" y="189" class="m mu">/var/lib/rancher/…</text>
+</g>
+<path d="M262 124L262 152" class="ln neu" marker-end="url(#lo-neu)"/>
+<text x="467" y="148" text-anchor="middle" class="m mu">rien</text>
+<g class="down">
+<g class="neu">
+<rect x="602" y="154" width="161" height="44" rx="6" class="gz"/>
+<text x="616" y="173" class="tb">PV local-path</text>
+<text x="616" y="189" class="m mu">bloqué sur A</text>
+</g>
+</g>
+<g class="ko">
+<rect x="807" y="84" width="161" height="40" rx="6" class="box dash"/>
+<text x="821" y="109" class="tb">pod app</text>
+<text x="954" y="109" text-anchor="end" class="m cc">Pending</text>
+</g>
+<path d="M887 126V142H683V152" class="ln ko dash" marker-end="url(#lo-ko)"/>
+<path d="M778 135L792 149M792 135L778 149" class="x"/>
+<text x="887" y="190" text-anchor="middle" class="m lab cc ko">nodeAffinity : nœud A</text>
+<g class="acc">
+<rect x="182" y="284" width="161" height="40" rx="6" class="gz"/>
+<text x="196" y="309" class="tb">pod app</text>
+<text x="329" y="309" text-anchor="end" class="m cc">Running</text>
+</g>
+<g class="long">
+<rect x="182" y="354" width="161" height="44" rx="6" class="gz"/>
+<text x="196" y="373" class="tb">réplique 1</text>
+<text x="196" y="389" class="m mu">/var/lib/longhorn</text>
+</g>
+<g class="long">
+<rect x="387" y="354" width="161" height="44" rx="6" class="gz"/>
+<text x="401" y="373" class="tb">réplique 2</text>
+<text x="401" y="389" class="m mu">/var/lib/longhorn</text>
+</g>
+<path d="M262 324L262 352" class="ln long" marker-end="url(#lo-long)"/>
+<path d="M343 304H467V352" class="ln long" marker-end="url(#lo-long)"/>
+<text x="405" y="296" text-anchor="middle" class="m lab cc long">écrit sur les 2</text>
+<g class="down">
+<g class="long">
+<rect x="602" y="354" width="161" height="44" rx="6" class="gz"/>
+<text x="616" y="373" class="tb">réplique 1</text>
+<text x="616" y="389" class="m mu">injoignable</text>
+</g>
+</g>
+<g class="long">
+<rect x="807" y="354" width="161" height="44" rx="6" class="gz"/>
+<text x="821" y="373" class="tb">réplique 2</text>
+<text x="821" y="389" class="m mu">données intactes</text>
+</g>
+<g class="ok">
+<rect x="807" y="284" width="161" height="40" rx="6" class="gz"/>
+<text x="821" y="309" class="tb">pod app</text>
+<text x="954" y="309" text-anchor="end" class="m cc">Running</text>
+</g>
+<path d="M887 324L887 352" class="ln long" marker-end="url(#lo-long)"/>
+<path d="M953 266L959 272L970 259" class="v"/>
+<text x="785" y="426" text-anchor="middle" class="m lab cc long">le pod repart sur B avec ses données</text>
+</svg>

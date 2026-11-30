@@ -151,3 +151,38 @@
 
 /* Code en ligne un peu plus discret */
 .md-typeset code { border-radius: 3px; }
+
+/* ---------- Schémas SVG en ligne (assets/projet-*.svg) ----------
+ * Les SVG sont autonomes (styles embarqués, thème clair par défaut) et insérés
+ * dans la page avec pymdownx.snippets : ils lisent ces variables, ce qui leur
+ * fait suivre le thème clair / sombre. Générés par scripts/schemas_projet.py. */
+:root {
+  --g-cnpg: #2b6a9a;  --g-cnpg-soft: #e7f0f8;
+  --g-obs: #c2551d;   --g-obs-soft: #fcefe6;
+  --g-argo: #6d45b3;  --g-argo-soft: #f1ecfa;
+  --g-long: #4a7a22;  --g-long-soft: #edf5e5;
+  --g-chaos: #b33040; --g-chaos-soft: #fbeaec;
+  --g-ok: #1d7f55;    --g-ok-soft: #e5f4ec;
+  --g-ko: #c0392b;    --g-ko-soft: #fbe9e7;
+}
+[data-md-color-scheme="slate"] {
+  --g-cnpg: #74abd8;  --g-cnpg-soft: #152638;
+  --g-obs: #f08f5c;   --g-obs-soft: #2f1d12;
+  --g-argo: #a888e6;  --g-argo-soft: #231b37;
+  --g-long: #8fc062;  --g-long-soft: #1a2a12;
+  --g-chaos: #ec7584; --g-chaos-soft: #331a1e;
+  --g-ok: #5cc994;    --g-ok-soft: #12291f;
+  --g-ko: #f0796c;    --g-ko-soft: #331a17;
+}
+.md-typeset figure.schema { display: block; width: 100%; max-width: none; margin: 1.4rem 0 1.8rem; }
+.md-typeset figure.schema > .canvas {
+  overflow-x: auto;
+  padding: 0.8rem;
+  border: 1px solid var(--cours-line);
+  border-radius: 8px;
+  background: var(--cours-soft);
+}
+/* Schémas aux couleurs fixes (tailscale-*.svg) : fond clair même en mode sombre */
+.md-typeset figure.schema.clair > .canvas { background: #ffffff; }
+.md-typeset figure.schema svg { display: block; width: 100%; min-width: 600px; height: auto; margin: 0 auto; max-width: var(--sw, none); }
+.md-typeset figure.schema figcaption { max-width: none; margin: 0.6rem 0 0; font-size: 0.68rem; color: var(--cours-muted); font-style: normal; text-align: left; }
