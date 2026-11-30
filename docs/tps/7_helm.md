@@ -151,7 +151,7 @@ On ajoute maintenant CloudNativePG comme **dépendance** du chart, pour que Helm
 
     dependencies:
       - name: cluster
-        version: "0.0.9"       # Vérifiez la version disponible avec : helm search repo cnpg/cluster
+        version: "0.9.0"       # Vérifiez la version disponible avec : helm search repo cnpg/cluster
         repository: "https://cloudnative-pg.github.io/charts"
         alias: postgresql
     ```
